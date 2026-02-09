@@ -1,0 +1,922 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add responsive breakpoint for extra small screens */
+@media (min-width: 475px) {
+  .xs\:text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+/* Custom Cake Cursor - Enhanced for Cloud Cake */
+* {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='20' r='8' fill='%23f8b4cb' stroke='%23ec4899' stroke-width='1'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23fbbf24' stroke='%23f59e0b' stroke-width='1' rx='1'/%3E%3Cpath d='M14 8 L16 4 L18 8' stroke='%23ef4444' stroke-width='2' fill='%23fca5a5'/%3E%3Ccircle cx='13' cy='15' r='1' fill='%23dc2626'/%3E%3Ccircle cx='19' cy='15' r='1' fill='%23dc2626'/%3E%3Ccircle cx='16' cy='18' r='1' fill='%23dc2626'/%3E%3C/g%3E%3C/svg%3E"),
+    auto;
+}
+
+/* Enhanced hover cursor for interactive elements */
+button,
+a,
+[role='button'],
+input[type='button'],
+input[type='submit'],
+.cursor-pointer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none'%3E%3Ccircle cx='18' cy='22' r='10' fill='%23ec4899' stroke='%23be185d' stroke-width='1.5'/%3E%3Crect x='12' y='12' width='12' height='10' fill='%23f59e0b' stroke='%23d97706' stroke-width='1.5' rx='2'/%3E%3Cpath d='M14 8 L18 3 L22 8' stroke='%23dc2626' stroke-width='2.5' fill='%23f87171'/%3E%3Ccircle cx='15' cy='16' r='1.5' fill='%23b91c1c'/%3E%3Ccircle cx='21' cy='16' r='1.5' fill='%23b91c1c'/%3E%3Ccircle cx='18' cy='19' r='1.5' fill='%23b91c1c'/%3E%3Cpath d='M13 24 Q18 27 23 24' stroke='%23be185d' stroke-width='2' fill='none'/%3E%3Cg opacity='0.8'%3E%3Ccircle cx='10' cy='10' r='1' fill='%23fbbf24'/%3E%3Ccircle cx='26' cy='12' r='1' fill='%23f472b6'/%3E%3Ccircle cx='8' cy='26' r='1' fill='%23a855f7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    pointer;
+}
+
+/* Text selection cursor with cake theme */
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='date'],
+input[type='number'],
+textarea,
+[contenteditable] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none'%3E%3Cline x1='16' y1='4' x2='16' y2='28' stroke='%23ec4899' stroke-width='2'/%3E%3Cline x1='12' y1='4' x2='20' y2='4' stroke='%23ec4899' stroke-width='2'/%3E%3Cline x1='12' y1='28' x2='20' y2='28' stroke='%23ec4899' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%23f8b4cb'/%3E%3Ccircle cx='24' cy='8' r='2' fill='%23f8b4cb'/%3E%3Ccircle cx='8' cy='24' r='2' fill='%23f8b4cb'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23f8b4cb'/%3E%3Ctext x='16' y='18' text-anchor='middle' font-size='8' fill='%23ec4899'%3E🎂%3C/text%3E%3C/g%3E%3C/svg%3E"),
+    text;
+}
+
+/* Loading cursor with rotating cake */
+.cursor-wait,
+[aria-busy='true'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='20' r='8' fill='%23f8b4cb' stroke='%23ec4899' stroke-width='1'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23fbbf24' stroke='%23f59e0b' stroke-width='1' rx='1'/%3E%3Cpath d='M14 8 L16 4 L18 8' stroke='%23ef4444' stroke-width='2' fill='%23fca5a5'/%3E%3CanimateTransform attributeName='transform' type='rotate' values='0 16 16;360 16 16' dur='1s' repeatCount='indefinite'/%3E%3C/g%3E%3C/svg%3E"),
+    wait;
+}
+
+/* Disabled cursor with crossed-out cake */
+[disabled],
+.cursor-not-allowed {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='20' r='8' fill='%23d1d5db' stroke='%239ca3af' stroke-width='1'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23e5e7eb' stroke='%23d1d5db' stroke-width='1' rx='1'/%3E%3Cpath d='M14 8 L16 4 L18 8' stroke='%23ef4444' stroke-width='2' fill='%23fca5a5' opacity='0.5'/%3E%3Cline x1='8' y1='8' x2='24' y2='24' stroke='%23ef4444' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E"),
+    not-allowed;
+}
+
+/* Special cursor for gallery images with zoom effect */
+.gallery-item {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none'%3E%3Ccircle cx='18' cy='22' r='9' fill='%23ec4899' stroke='%23be185d' stroke-width='1'/%3E%3Crect x='13' y='13' width='10' height='9' fill='%23f59e0b' stroke='%23d97706' stroke-width='1' rx='1'/%3E%3Cpath d='M15 9 L18 5 L21 9' stroke='%23ef4444' stroke-width='2' fill='%23fca5a5'/%3E%3Cg stroke='%23059669' stroke-width='2'%3E%3Cpath d='M6 6 L10 10 M26 10 L30 6 M6 30 L10 26 M26 26 L30 30'/%3E%3Ccircle cx='18' cy='18' r='3' fill='none' stroke='%23059669' stroke-width='1.5'/%3E%3Cpath d='M20 20 L22 22' stroke='%23059669' stroke-width='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    pointer;
+}
+
+/* Resize cursor with cake theme */
+.cursor-resize {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='20' r='6' fill='%23f8b4cb' stroke='%23ec4899' stroke-width='1'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23fbbf24' stroke='%23f59e0b' stroke-width='1' rx='1'/%3E%3Cpath d='M15 9 L16 6 L17 9' stroke='%23ef4444' stroke-width='1.5' fill='%23fca5a5'/%3E%3Cpath d='M4 4 L8 8 M24 8 L28 4 M4 28 L8 24 M24 24 L28 28' stroke='%236366f1' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E"),
+    nw-resize;
+}
+
+/* Custom animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(236, 72, 153, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Enhanced bouncing animation for chatbot button */
+@keyframes enhanced-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -15px, 0);
+  }
+  70% {
+    transform: translate3d(0, -8px, 0);
+  }
+  90% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.animate-enhanced-bounce {
+  animation: enhanced-bounce 2s ease-in-out infinite;
+}
+
+/* Enhanced scroll-triggered animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+    box-shadow: 0 0 0 rgba(236, 72, 153, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.15);
+  }
+}
+
+/* Scroll animation classes */
+.animate-slide-in-up {
+  animation: slideInUp 0.7s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.7s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.7s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.7s ease-out forwards;
+}
+
+.animate-glow-in {
+  animation: glowIn 0.7s ease-out forwards;
+}
+
+/* Intersection Observer triggered animations */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s ease-out;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered animation delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced custom scrollbar with cake theme */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(to bottom, #fdf2f8, #fce7f3);
+  border-radius: 6px;
+  border: 1px solid #f3e8ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ec4899, #be185d);
+  border-radius: 6px;
+  border: 2px solid #fdf2f8;
+  box-shadow: inset 0 0 3px rgba(190, 24, 93, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #be185d, #9d174d);
+  box-shadow: inset 0 0 5px rgba(157, 23, 77, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: #fdf2f8;
+}
+
+/* Beautiful 3D Cake Slice Animation - Enhanced */
+.cake-slice-container {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  animation: floatAndRotate 8s ease-in-out infinite;
+  perspective: 1200px;
+  filter: drop-shadow(0 10px 20px rgba(236, 72, 153, 0.2));
+}
+
+@keyframes floatAndRotate {
+  0%,
+  100% {
+    transform: translateY(0px) rotateY(0deg) rotateX(5deg) scale(1);
+  }
+  25% {
+    transform: translateY(-15px) rotateY(90deg) rotateX(8deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(-8px) rotateY(180deg) rotateX(5deg) scale(1.02);
+  }
+  75% {
+    transform: translateY(-15px) rotateY(270deg) rotateX(8deg) scale(1.05);
+  }
+}
+
+/* Enhanced Plate with gradient and glow */
+.cake-plate {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 20px;
+  background: linear-gradient(135deg, #87ceeb, #b0e0e6, #e0f6ff);
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(135, 206, 235, 0.4),
+    inset 0 3px 8px rgba(255, 255, 255, 0.6), 0 0 15px rgba(135, 206, 235, 0.3);
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* Enhanced Cake Layers with better gradients */
+.cake-layer {
+  position: absolute;
+  transform-style: preserve-3d;
+  left: 50%;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.cake-base {
+  width: 120px;
+  height: 50px;
+  bottom: 20px;
+  margin-left: -60px;
+}
+
+.cake-middle {
+  width: 120px;
+  height: 40px;
+  bottom: 60px;
+  margin-left: -60px;
+}
+
+.cake-top {
+  width: 120px;
+  height: 35px;
+  bottom: 90px;
+  margin-left: -60px;
+}
+
+/* Enhanced Layer Tops with better shadows */
+.cake-layer-top {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  top: 0;
+  transform: rotateX(90deg);
+}
+
+.cake-base-top {
+  background: linear-gradient(45deg, #deb887, #f4a460, #ffe4b5);
+  box-shadow: 0 0 25px rgba(222, 184, 135, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+}
+
+.cake-middle-top {
+  background: linear-gradient(45deg, #ffb6c1, #ffc0cb, #ffe4e6);
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+}
+
+.cake-top-top {
+  background: linear-gradient(45deg, #8b4513, #a0522d, #cd853f);
+  box-shadow: 0 0 15px rgba(139, 69, 19, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced Layer Sides */
+.cake-layer-side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 60px 60px;
+  transform: translateZ(0px);
+}
+
+.cake-base-side {
+  background: linear-gradient(to bottom, #deb887, #cd853f, #a0522d);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.15),
+    inset 2px 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.cake-middle-side {
+  background: linear-gradient(to bottom, #ffb6c1, #ff91a4, #ff69b4);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12),
+    inset 2px 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.cake-top-side {
+  background: linear-gradient(to bottom, #8b4513, #654321, #4a2c17);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25),
+    inset 2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* Enhanced Frosting with glow effects */
+.frosting {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle, #ffe4e1, #ffc0cb, #ffb6c1);
+  border-radius: 50%;
+  animation: sparkle 2.5s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(255, 192, 203, 0.7),
+    inset 0 2px 5px rgba(255, 255, 255, 0.5);
+  filter: drop-shadow(0 2px 4px rgba(255, 192, 203, 0.3));
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 15px rgba(255, 192, 203, 0.7);
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.9;
+    box-shadow: 0 0 25px rgba(255, 192, 203, 0.9);
+  }
+}
+
+.frosting-1 {
+  bottom: 110px;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.frosting-2 {
+  bottom: 115px;
+  right: 30%;
+  animation-delay: 0.8s;
+}
+
+.frosting-3 {
+  bottom: 105px;
+  left: 50%;
+  margin-left: -12.5px;
+  animation-delay: 1.6s;
+}
+
+/* Enhanced Candle with better flame */
+.candle {
+  position: absolute;
+  bottom: 125px;
+  left: 50%;
+  margin-left: -4px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 2px 4px rgba(70, 130, 180, 0.3));
+}
+
+.candle-body {
+  width: 8px;
+  height: 35px;
+  background: linear-gradient(to bottom, #87ceeb, #4682b4, #2f4f4f);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(70, 130, 180, 0.6),
+    inset 1px 0 3px rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.candle-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 3px;
+  background: linear-gradient(to right, #ffd700, #ffa500);
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.candle-flame {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(
+    ellipse,
+    #ffd700 20%,
+    #ff6347 40%,
+    #ff4500 70%,
+    #dc143c 90%
+  );
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  margin: -3px auto 0;
+  animation: flicker 1.8s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6);
+  margin-left: -2px;
+  filter: drop-shadow(0 0 5px rgba(255, 69, 0, 0.5));
+}
+
+@keyframes flicker {
+  0% {
+    transform: rotate(-3deg) scale(1);
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6);
+  }
+  25% {
+    transform: rotate(2deg) scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 69, 0, 1), 0 0 35px rgba(255, 215, 0, 0.8);
+  }
+  75% {
+    transform: rotate(-1deg) scale(0.98);
+    box-shadow: 0 0 18px rgba(255, 69, 0, 0.8), 0 0 28px rgba(255, 215, 0, 0.5);
+  }
+  100% {
+    transform: rotate(3deg) scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 69, 0, 1.2), 0 0 40px rgba(255, 215, 0, 0.9);
+  }
+}
+
+/* Enhanced Decorations with better animations */
+.decoration {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #ff69b4, #ff1493, #dc143c);
+  border-radius: 50%;
+  animation: twinkle 3.5s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  filter: drop-shadow(0 1px 2px rgba(255, 105, 180, 0.3));
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+  }
+  33% {
+    transform: scale(1.4);
+    opacity: 0.8;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 1);
+  }
+  66% {
+    transform: scale(0.9);
+    opacity: 0.95;
+    box-shadow: 0 0 8px rgba(255, 105, 180, 0.7);
+  }
+}
+
+.decoration-1 {
+  bottom: 40px;
+  left: 25%;
+  animation-delay: 0s;
+}
+
+.decoration-2 {
+  bottom: 45px;
+  right: 25%;
+  animation-delay: 1.2s;
+}
+
+.decoration-3 {
+  bottom: 75px;
+  left: 20%;
+  animation-delay: 2.4s;
+}
+
+/* Enhanced Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  /* Ensure smooth scrolling on mobile */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Improve touch targets for mobile */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Ensure proper container width */
+  .container {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Remove hover effects on mobile and use active states instead */
+  .group:hover .group-hover\:opacity-100 {
+    opacity: 1;
+  }
+  
+  .group:hover .group-hover\:scale-105 {
+    transform: scale(1.02);
+  }
+  
+  .group:hover .group-hover\:-translate-y-1 {
+    transform: translateY(-2px);
+  }
+  
+  /* Ensure proper spacing for mobile gallery */
+  .gallery-grid-mobile {
+    gap: 1rem;
+  }
+  
+  /* Mobile-optimized card sizing */
+  .mobile-card {
+    min-height: 260px;
+  }
+  
+  /* Better touch feedback */
+  .mobile-touch-feedback:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  
+  .cake-slice-container {
+    width: 150px;
+    height: 250px;
+    animation-duration: 10s;
+  }
+
+  .cake-plate {
+    width: 140px;
+    height: 15px;
+  }
+
+  .cake-base,
+  .cake-middle,
+  .cake-top {
+    width: 100px;
+    margin-left: -50px;
+  }
+
+  .cake-base {
+    height: 40px;
+  }
+
+  .cake-middle {
+    height: 35px;
+    bottom: 50px;
+  }
+
+  .cake-top {
+    height: 30px;
+    bottom: 75px;
+  }
+
+  .candle {
+    bottom: 105px;
+  }
+
+  .candle-body {
+    width: 6px;
+    height: 25px;
+  }
+
+  .candle-flame {
+    width: 8px;
+    height: 12px;
+  }
+
+  .frosting {
+    width: 20px;
+    height: 20px;
+  }
+
+  .frosting-1 {
+    bottom: 90px;
+  }
+
+  .frosting-2 {
+    bottom: 95px;
+  }
+
+  .frosting-3 {
+    bottom: 85px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Enhanced mobile scroll arrow */
+  .scroll-arrow-mobile {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px;
+  }
+  
+  /* Mobile chatbot optimizations */
+  .mobile-chatbot-smooth {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Improve touch responsiveness */
+  .mobile-touch-optimized {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  /* Reduce motion for better performance on mobile */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bounce,
+    .animate-pulse,
+    .animate-spin {
+      animation: none;
+    }
+  }
+  
+  /* Prevent text overflow */
+  h1, h2, h3, h4, h5, h6 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  /* Smaller gallery cards for very small screens */
+  .mobile-card {
+    min-height: 220px;
+  }
+  
+  /* Compact modal for small screens */
+  .mobile-modal {
+    margin: 0.75rem;
+    max-height: 95vh;
+  }
+  
+  /* Ensure proper spacing on very small screens */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .cake-slice-container {
+    width: 120px;
+    height: 200px;
+  }
+
+  .cake-plate {
+    width: 110px;
+    height: 12px;
+  }
+
+  .cake-base,
+  .cake-middle,
+  .cake-top {
+    width: 80px;
+    margin-left: -40px;
+  }
+
+  .cake-base {
+    height: 35px;
+  }
+
+  .cake-middle {
+    height: 30px;
+    bottom: 40px;
+  }
+
+  .cake-top {
+    height: 25px;
+    bottom: 65px;
+  }
+
+  .candle {
+    bottom: 90px;
+  }
+
+  .candle-body {
+    width: 5px;
+    height: 20px;
+  }
+
+  .candle-flame {
+    width: 6px;
+    height: 10px;
+  }
+
+  .frosting {
+    width: 15px;
+    height: 15px;
+  }
+
+  .decoration {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Additional mobile fixes */
+@media (max-width: 375px) {
+  /* Extra small screens */
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Smaller text on very small screens */
+  .mobile-text-xs {
+    font-size: 0.75rem;
+  }
+  
+  .mobile-text-sm {
+    font-size: 0.875rem;
+  }
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced button hover effects */
+.btn-cake-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-cake-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btn-cake-hover:hover::before {
+  left: 100%;
+}
+
+/* Cake-themed selection highlight */
+::selection {
+  background: rgba(236, 72, 153, 0.2);
+  color: #be185d;
+}
+
+::-moz-selection {
+  background: rgba(236, 72, 153, 0.2);
+  color: #be185d;
+}
+
+/* Enhanced focus styles with cake theme */
+*:focus {
+  outline: 2px solid #ec4899;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+}
+
+/* Cake-themed loading spinner */
+.cake-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f8b4cb;
+  border-top: 4px solid #ec4899;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Enhanced backdrop blur for modals */
+.backdrop-blur-cake {
+  backdrop-filter: blur(8px) saturate(150%);
+  background: rgba(248, 180, 203, 0.1);
+}
+
+/* Cake-themed gradient text */
+.text-gradient-cake {
+  background: linear-gradient(135deg, #ec4899, #be185d, #9d174d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced shadow utilities */
+.shadow-cake {
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.15);
+}
+
+.shadow-cake-lg {
+  box-shadow: 0 20px 40px rgba(236, 72, 153, 0.2);
+}
+
+/* Cake-themed border gradients */
+.border-gradient-cake {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #ec4899, #be185d) border-box;
+}
